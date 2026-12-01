@@ -497,6 +497,7 @@ mark{background:var(--laba);color:var(--black);border-radius:2px;padding:0 2px}
     <button class="nav-btn" onclick="goPage('pmpravidla',this)"><span class="ni">—</span> PitchMonster a pravidla zkoušek</button>
     <button class="nav-btn" onclick="goPage('scriptius',this)"><span class="ni">—</span> Scriptius</button>
     <button class="nav-btn" onclick="goPage('powerbi',this)"><span class="ni">—</span> Power BI návod</button>
+    <button class="nav-btn" onclick="goPage('vyplata',this)"><span class="ni">—</span> Jak spočítat výplatu</button>
     <button class="nav-btn" onclick="goPage('hsfiltry',this)"><span class="ni">—</span> HS filtry</button>
     <button class="nav-btn" onclick="goPage('hsnavody',this)"><span class="ni">—</span> HubSpot návody</button>
     <button class="nav-btn" onclick="goPage('dph',this)"><span class="ni">—</span> Fakturace & DPH</button>
@@ -3506,6 +3507,195 @@ mark{background:var(--laba);color:var(--black);border-radius:2px;padding:0 2px}
 </div>
 </div>
 
+<!-- VYPLATA -->
+<div class="page" id="page-vyplata">
+<div class="hero">
+  <div class="hero-label">Bude se ti hodit vědět</div>
+  <div class="hero-h">Jak si spočítat<br><span class="hl">výplatu</span></div>
+  <div class="hero-desc">Postup krok za krokem — odkud vzít čísla, co kam napsat a jak se počítá provize, bonusy a srážky.</div>
+  <div class="hero-line"></div>
+</div>
+
+<div class="tips">
+  <h3>Než začneš</h3>
+  <div class="tip"><span class="tip-n">1</span>Otevři tabulku a udělej si <strong style="color:var(--black)">vlastní kopii</strong> (Soubor → Vytvořit kopii). Do originálu nepiš.</div>
+  <div class="tip"><span class="tip-n">2</span>Do <strong style="color:var(--black)">žlutých buněk nepiš</strong> — jsou v nich vzorečky a počítají se samy.</div>
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">3</span>Vyplňuješ jen bílé buňky — čísla z Profity, HubSpotu a Power BI podle kroků níže.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px;max-width:820px">
+  <a href="https://docs.google.com/spreadsheets/d/1xzFqWE7HqbjDszq9jlcctgsug0zzDw01TbuiGSBlPP4/edit?gid=679492435#gid=679492435" target="_blank" class="ri"><div class="ri-icon d"><span style="font-family:var(--mono);font-size:10px;color:#4455cc">↗</span></div><div class="ri-body"><div class="ri-title">Tabulka na výpočet výplaty</div><div class="ri-sub">google sheets · udělej si kopii</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+  <a href="https://docs.google.com/document/d/1zN2lghmtS2jp4aomK3FM70NkxKITNq5V/edit" target="_blank" class="ri"><div class="ri-icon d"><span style="font-family:var(--mono);font-size:10px;color:#4455cc">↗</span></div><div class="ri-body"><div class="ri-title">Manuál — Jak si vypočítat výplatu</div><div class="ri-sub">google docs</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// z čeho se výplata skládá</div><div class="divider-line"></div></div>
+
+<div class="wf-table-wrap" style="max-width:820px">
+  <table class="wf-table">
+    <thead><tr><th>Složka</th><th>Co to je</th></tr></thead>
+    <tbody>
+      <tr><td class="tag">+ Základ</td><td>Základní mzda podle smlouvy (project salary base)</td></tr>
+      <tr><td class="tag">+ Provize</td><td>Z tržeb Incoming, Outbound a Upsell — každý kanál má jiné %</td></tr>
+      <tr><td class="tag">+ Bonusy</td><td>1. místo, konverze kurzu, měsíční konverze</td></tr>
+      <tr><td class="tag">+ Týdenní bonusy</td><td>Individuální a týmový týdenní target</td></tr>
+      <tr><td class="tag">− Srážky</td><td>Refundace + srážky za Target, KPI a LPT</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 1 — tržby (plan fulfilment)</div><div class="divider-line"></div></div>
+
+<div class="tips" style="max-width:820px">
+  <div class="tip"><span class="tip-n">1</span><strong style="color:var(--black)">Revenue plan</strong> — tvůj plán tržeb najdeš v Profity.</div>
+  <div class="tip"><span class="tip-n">2</span><strong style="color:var(--black)">Revenue fact</strong> — skutečné tržby najdeš v Profity nebo v HubSpotu (Revenue dashboard).</div>
+  <div class="tip"><span class="tip-n">=</span><strong style="color:var(--black)">% plnění plánu</strong> se dopočítá samo: Revenue fact ÷ Revenue plan × 100.</div>
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">!</span>Dealy v <strong style="color:var(--black)">Paid online</strong> se počítají jako Closed Won — ale jen do měsíce, kdy byly zaplacené.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;max-width:820px">
+  <a href="https://profity.io/sales-pulse" target="_blank" class="ri"><div class="ri-icon q"><span style="font-family:var(--mono);font-size:10px;color:#333">↗</span></div><div class="ri-body"><div class="ri-title">Profity — Sales Pulse</div><div class="ri-sub">revenue plan + revenue fact</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+  <a href="https://app-eu1.hubspot.com/reports-dashboard/25652196/view/105295347/175141103" target="_blank" class="ri"><div class="ri-icon h"><span style="font-family:var(--mono);font-size:10px;color:#aa5522">→</span></div><div class="ri-body"><div class="ri-title">HubSpot — Revenue dashboard</div><div class="ri-sub">revenue fact</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 2 — platby (payments)</div><div class="divider-line"></div></div>
+
+<div class="tips" style="max-width:820px">
+  <div class="tip"><span class="tip-n">1</span><strong style="color:var(--black)">Outbound</strong> — celkovou částku najdeš v HubSpotu (Outbound dashboard) a zapíšeš do tabulky.</div>
+  <div class="tip"><span class="tip-n">2</span><strong style="color:var(--black)">Upsell</strong> — celkovou částku najdeš v HubSpotu (Upsell dashboard) a zapíšeš do tabulky.</div>
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">=</span><strong style="color:var(--black)">Incoming</strong> se dopočítá samo: Revenue fact − Outbound − Upsell. Nic nevyplňuješ.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;max-width:820px">
+  <a href="https://app-eu1.hubspot.com/reports-dashboard/25652196/view/105295347/175141113" target="_blank" class="ri"><div class="ri-icon h"><span style="font-family:var(--mono);font-size:10px;color:#aa5522">→</span></div><div class="ri-body"><div class="ri-title">HubSpot — Outbound dashboard</div><div class="ri-sub">outbound částka</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+  <a href="https://app-eu1.hubspot.com/reports-dashboard/25652196/view/105295347/175612657" target="_blank" class="ri"><div class="ri-icon h"><span style="font-family:var(--mono);font-size:10px;color:#aa5522">→</span></div><div class="ri-body"><div class="ri-title">HubSpot — Upsell dashboard</div><div class="ri-sub">upsell částka</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 3 — základní mzda</div><div class="divider-line"></div></div>
+
+<div class="tips" style="max-width:820px">
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">1</span>Zapiš svou základní mzdu podle smlouvy. Tohle číslo se nemění, nic nepočítáš.</div>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 4 — provize (commission)</div><div class="divider-line"></div></div>
+
+<div class="wf-table-wrap" style="max-width:820px">
+  <table class="wf-table">
+    <thead><tr><th>Typ prodeje</th><th>Provize</th><th>Výpočet</th></tr></thead>
+    <tbody>
+      <tr><td class="tag">Incoming</td><td class="strong">4 %</td><td>Incoming × 0,04</td></tr>
+      <tr><td class="tag">Outbound</td><td class="strong">7 %</td><td>Outbound × 0,07</td></tr>
+      <tr><td class="tag">Upsell</td><td class="strong">9 %</td><td>Upsell × 0,09</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="tips" style="max-width:820px;margin-top:0">
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">=</span>Provize se počítá z každého kanálu zvlášť a pak se sečte. V tabulce je to ve žlutých buňkách — spočítá se samo.</div>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 5 — konverze a bonusy</div><div class="divider-line"></div></div>
+
+<div class="wf-table-wrap" style="max-width:820px">
+  <table class="wf-table">
+    <thead><tr><th>Bonus</th><th>Kde zjistíš</th><th>Podmínka</th></tr></thead>
+    <tbody>
+      <tr><td class="tag">1. místo</td><td>HubSpot — dashboard umístění</td><td>2 000 Kč, když jsi v měsíci na 1. místě</td></tr>
+      <tr><td class="tag">Konverze kurzu</td><td>Power BI — CR za konkrétní kurz</td><td>Konverze nad 10 % u Laba a RD, nad 8 % u Skvot, a aspoň 20 leadů na kurzu. Počítají se kurzy, které <strong style="color:var(--black)">v daném měsíci startují</strong> (skutečný start kurzu, ne marketingová kampaň).</td></tr>
+      <tr><td class="tag">Měsíční konverze</td><td>Power BI — CR za konkrétní měsíc</td><td>Cílový CR fact: 10 % Laba a RD, 6 % Skvot</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;max-width:820px">
+  <a href="https://app-eu1.hubspot.com/reports-dashboard/25652196/view/105295347/175141103" target="_blank" class="ri"><div class="ri-icon h"><span style="font-family:var(--mono);font-size:10px;color:#aa5522">→</span></div><div class="ri-body"><div class="ri-title">HubSpot — dashboard umístění</div><div class="ri-sub">first place bonus</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+  <a href="https://docs.google.com/document/d/1qHxjE4QV0-ODKNtF4k1EAmLRlp12ZgQ3Nanlss6HNds/edit?tab=t.0" target="_blank" class="ri"><div class="ri-icon d"><span style="font-family:var(--mono);font-size:10px;color:#4455cc">↗</span></div><div class="ri-body"><div class="ri-title">Průvodce konverzním bonusem a Power BI</div><div class="ri-sub">google docs</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+  <a href="javascript:void(0)" onclick="goPage('powerbi')" class="ri"><div class="ri-icon v"><span style="font-family:var(--mono);font-size:10px;color:#a89050">→</span></div><div class="ri-body"><div class="ri-title">Power BI návod</div><div class="ri-sub">stránka tady na webu · jak najít CR za měsíc a za kurz</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">→</div></a>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 6 — týdenní bonusy</div><div class="divider-line"></div></div>
+
+<div class="wf-table-wrap" style="max-width:820px">
+  <table class="wf-table">
+    <thead><tr><th>Bonus</th><th>Kolik</th><th>Kdy se vyplácí</th></tr></thead>
+    <tbody>
+      <tr><td class="tag">Individuální týden</td><td class="strong">1 500 Kč / týden</td><td>Splníš svůj týdenní target <strong style="color:var(--black)">a zároveň</strong> svůj měsíční target. Tým target splněný mít nemusí.</td></tr>
+      <tr><td class="tag">Týmový týden</td><td class="strong">2 000 Kč / týden</td><td>Splníš svůj týdenní target a tým splní týmový týdenní target. Měsíční target splněný mít nemusíš.</td></tr>
+      <tr><td class="tag">Oboje</td><td class="strong">3 500 Kč / týden</td><td>Když v jednom týdnu platí obě podmínky.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 7 — srážky</div><div class="divider-line"></div></div>
+
+<div class="tips" style="max-width:820px">
+  <div class="tip"><span class="tip-n">1</span><strong style="color:var(--black)">Refundace</strong> — najdeš je ve filtru v HubSpotu. Odečítají se od provize: provize po refundacích = celková provize − refundace.</div>
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">2</span><strong style="color:var(--black)">Ostatní srážky (Target, KPI, LPT)</strong> — spočítáš ručně podle interních pravidel a smlouvy a odečteš je.</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;max-width:820px">
+  <a href="https://app-eu1.hubspot.com/reports-dashboard/25652196/view/105295347/193339489" target="_blank" class="ri"><div class="ri-icon h"><span style="font-family:var(--mono);font-size:10px;color:#aa5522">→</span></div><div class="ri-body"><div class="ri-title">HubSpot — refundace</div><div class="ri-sub">refund deduct</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// krok 8 — finální výpočet</div><div class="divider-line"></div></div>
+
+<div style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:0 0 14px;max-width:820px">
+  <div style="font-family:var(--mono);font-size:10px;color:var(--black);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Vzorec</div>
+  <div style="font-size:14px;color:var(--black);line-height:1.8;font-weight:500">Výplata = základní mzda + (Incoming × 4 %) + (Outbound × 7 %) + (Upsell × 9 %) + bonusy + týdenní bonusy − refundace − srážky</div>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// orientační kalkulačka</div><div class="divider-line"></div></div>
+
+<div style="background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius);padding:20px 24px;max-width:820px" id="vypCalc">
+  <div style="font-size:12.5px;color:var(--faint);margin-bottom:14px;line-height:1.5">Rychlá kontrola — vyplň čísla a uvidíš, kolik ti vychází. Oficiální výpočet je pořád v tabulce.</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px">
+    <label style="font-size:12px;color:var(--off)">Revenue plan (Kč)<input class="onb-input" type="number" min="0" data-v="plan" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Revenue fact (Kč)<input class="onb-input" type="number" min="0" data-v="fact" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Outbound (Kč)<input class="onb-input" type="number" min="0" data-v="out" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Upsell (Kč)<input class="onb-input" type="number" min="0" data-v="up" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Základní mzda (Kč)<input class="onb-input" type="number" min="0" data-v="base" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Bonusy za konverzi (Kč)<input class="onb-input" type="number" min="0" data-v="conv" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Počet individuálních týdnů<input class="onb-input" type="number" min="0" max="5" data-v="wi" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Počet týmových týdnů<input class="onb-input" type="number" min="0" max="5" data-v="wt" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Refundace (Kč)<input class="onb-input" type="number" min="0" data-v="ref" style="width:100%;margin-top:4px"></label>
+    <label style="font-size:12px;color:var(--off)">Srážky Target / KPI / LPT (Kč)<input class="onb-input" type="number" min="0" data-v="ded" style="width:100%;margin-top:4px"></label>
+  </div>
+  <label style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--off);margin-top:12px"><input type="checkbox" data-v="first" style="accent-color:var(--black)"> Byl/a jsem na 1. místě (+2 000 Kč)</label>
+  <div id="vypRes" style="margin-top:16px;font-size:13px;color:var(--off);line-height:1.8"></div>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// kontrola výplaty</div><div class="divider-line"></div></div>
+
+<div class="tips" style="max-width:820px">
+  <h3>Než pošleš fakturu</h3>
+  <div class="tip"><span class="tip-n">1</span>Spočítanou výplatu (svou kopii tabulky) pošli vždy ke kontrole: <strong style="color:var(--black)">Laba a RD → Bára</strong>, <strong style="color:var(--black)">Skvot → Terka</strong>.</div>
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">2</span>Fakturu posíláš až ve chvíli, kdy ti výplatu <strong style="color:var(--black)">schválíme</strong>.</div>
+</div>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-label">// fakturace</div><div class="divider-line"></div></div>
+
+<div class="tips" style="max-width:820px">
+  <div class="tip"><span class="tip-n">1</span><strong style="color:var(--black)">Datum vystavení</strong> faktury je vždy poslední den měsíce.</div>
+  <div class="tip"><span class="tip-n">2</span>Fakturu pošli <strong style="color:var(--black)">hned po schválení</strong> výplaty.</div>
+  <div class="tip"><span class="tip-n">3</span>Posílej ji ze svého <strong style="color:var(--black)">osobního e-mailu</strong> a vždy ve formátu <strong style="color:var(--black)">PDF</strong>.</div>
+  <div class="tip"><span class="tip-n">4</span>Necháváš si proplatit čerpání benefitu? Připočti ho ke své odměně a do textu e-mailu napiš, o jakou částku jde.</div>
+  <div class="tip" style="margin-bottom:0"><span class="tip-n">!</span>Benefity je potřeba nechat schválit přes <strong style="color:var(--black)">Zoho do 20. dne předchozího měsíce</strong>. Když se schválí později, proplatí se až další měsíc.</div>
+</div>
+
+<div style="background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:0 0 14px;max-width:820px">
+  <div style="font-family:var(--mono);font-size:10px;color:var(--black);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Kam fakturu poslat — vždy na všechny tři adresy</div>
+  <div style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-family:var(--mono)">
+    <a href="mailto:alena.ertlova@l-a-b-a.cz" style="color:var(--black)">alena.ertlova@l-a-b-a.cz</a>
+    <a href="mailto:finance@l-a-b-a.cz" style="color:var(--black)">finance@l-a-b-a.cz</a>
+    <a href="mailto:laba@dype.it" style="color:var(--black)">laba@dype.it</a>
+  </div>
+</div>
+
+<div class="rg" style="max-width:820px;margin-bottom:24px"><div class="rg-title">// fakturuješ poprvé? použij třeba</div><div class="rg-list">
+  <a href="https://app.idoklad.cz/Account/Login?redirectUri=%2F" target="_blank" class="ri"><div class="ri-icon q"><span style="font-family:var(--mono);font-size:10px;color:#333">↗</span></div><div class="ri-body"><div class="ri-title">iDoklad</div><div class="ri-sub">app.idoklad.cz</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+  <a href="https://www.fakturoid.cz/" target="_blank" class="ri"><div class="ri-icon q"><span style="font-family:var(--mono);font-size:10px;color:#333">↗</span></div><div class="ri-body"><div class="ri-title">Fakturoid</div><div class="ri-sub">fakturoid.cz</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+  <a href="https://www.fakturovac.cz/" target="_blank" class="ri"><div class="ri-icon q"><span style="font-family:var(--mono);font-size:10px;color:#333">↗</span></div><div class="ri-body"><div class="ri-title">Fakturovač</div><div class="ri-sub">fakturovac.cz</div></div><div class="ri-arr" style="font-family:var(--mono);font-size:12px">↗</div></a>
+</div></div>
+</div>
+
 </div><!-- /content -->
 
 </main>
@@ -3534,7 +3724,7 @@ function openTahak(key) {
 
 const searchIdx = [];
 function buildIdx() {
-  const map = {overview:"Přehled",day1:"Den 1",day2:"Den 2",day7:"Den 3",rutina:"Denní rutina",tahak:"Tahák procesu",spin:"SPIN technika",lol:"Life of Leads",volani:"Volání do databáze",znaceni:"Značení tasků",workflow:"Workflow",namitky:"Námitkovník",bundle:"Bundle & Jolly Joker",glossar:"Glossář pojmů",slack:"Slack kanály",faq:"FAQ",certifikaty:"Certifikáty",pmpravidla:"PitchMonster a pravidla zkoušek",scriptius:"Scriptius",powerbi:"Power BI návod",hsfiltry:"HS filtry",hsnavody:"HubSpot návody",dph:"Fakturace & DPH",dotace:"Dotační programy",ilija:"Povídání s Ilijou",autodialer:"Autodialer",ostatni:"Ostatní",comgate:"Comgate"};
+  const map = {overview:"Přehled",day1:"Den 1",day2:"Den 2",day7:"Den 3",rutina:"Denní rutina",tahak:"Tahák procesu",spin:"SPIN technika",lol:"Life of Leads",volani:"Volání do databáze",znaceni:"Značení tasků",workflow:"Workflow",namitky:"Námitkovník",bundle:"Bundle & Jolly Joker",glossar:"Glossář pojmů",slack:"Slack kanály",faq:"FAQ",certifikaty:"Certifikáty",pmpravidla:"PitchMonster a pravidla zkoušek",scriptius:"Scriptius",powerbi:"Power BI návod",vyplata:"Výplata",hsfiltry:"HS filtry",hsnavody:"HubSpot návody",dph:"Fakturace & DPH",dotace:"Dotační programy",ilija:"Povídání s Ilijou",autodialer:"Autodialer",ostatni:"Ostatní",comgate:"Comgate"};
 
   // Index slack channels
   document.querySelectorAll(".slack-item").forEach(el => {
@@ -3621,6 +3811,24 @@ function goR(i) {
 function showSD() { const sd=document.getElementById("sd"); if(sd.innerHTML) sd.style.display="block"; }
 function hideSD() { document.getElementById("sd").style.display="none"; }
 
+function vypCalc() {
+  const box = document.getElementById("vypCalc"); if (!box) return;
+  const v = {}; box.querySelectorAll("[data-v]").forEach(el => { v[el.dataset.v] = el.type === "checkbox" ? el.checked : (parseFloat(el.value) || 0); });
+  const inc = Math.max(0, v.fact - v.out - v.up);
+  const com = inc*0.04 + v.out*0.07 + v.up*0.09;
+  const bonus = (v.first ? 2000 : 0) + v.conv;
+  const weekly = v.wi*1500 + v.wt*2000;
+  const total = v.base + com + bonus + weekly - v.ref - v.ded;
+  const f = n => Math.round(n).toLocaleString("cs-CZ") + " Kč";
+  const pct = v.plan ? (v.fact / v.plan * 100).toFixed(1).replace(".", ",") + " %" : "—";
+  document.getElementById("vypRes").innerHTML =
+    "Plnění plánu: <strong style=\"color:var(--black)\">" + pct + "</strong><br>" +
+    "Incoming: " + f(inc) + " · Provize celkem: <strong style=\"color:var(--black)\">" + f(com) + "</strong><br>" +
+    "Bonusy: " + f(bonus) + " · Týdenní bonusy: " + f(weekly) + " · Srážky: −" + f(v.ref + v.ded) + "<br>" +
+    "<div style=\"font-family:'Unbounded',sans-serif;font-size:18px;color:var(--black);margin-top:8px\">Výplata: " + f(total) + "</div>";
+}
+document.addEventListener("input", e => { if (e.target.closest && e.target.closest("#vypCalc")) vypCalc(); });
+document.addEventListener("change", e => { if (e.target.closest && e.target.closest("#vypCalc")) vypCalc(); });
 function goPage(name, btn) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("visible"));
   const t = document.getElementById("page-"+name); if (t) t.classList.add("visible");
